@@ -4,161 +4,181 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>David D. video editor</title>
-<meta name="claude:search" content="Portfolio site for a short-form video editor: a showreel at the top, view counts, and a filterable grid of vertical TikTok, Reels and Shorts edits for food brands, media channels, podcasts, fashion and gaming. Click any card to watch the full edit. Warm light background with orange accents, like a creator's showreel page.">
+<meta name="claude:search" content="Portfolio site for a short-form video editor: a showreel at the top, view counts, and a filterable grid of vertical TikTok and Reels edits for food brands, media channels, podcasts and fashion. Click any card to watch the full edit. Indie retro look with butter-yellow ground, chunky black outlines, hard sticker shadows and pink, teal and cobalt accents.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800;900&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Coiny&family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4f5f8,#121215);--card:light-dark(#fff,#1c1c21);--ink:light-dark(#0e0f13,#f2f2f4);--soft:light-dark(#5f6370,#a7aab4);--line:light-dark(#e3e4ea,#2b2c33);--or:#ff541c;--or2:light-dark(#ffe6dc,#3a1d12)}
+:root{color-scheme:light dark;
+--bg:light-dark(#fff1c4,#1a1630);--paper:light-dark(#fffaf0,#262043);--ink:light-dark(#1b1830,#fff1c4);--soft:light-dark(#4d4866,#cfc7ea);
+--line:light-dark(#1b1830,#fff1c4);--pink:#ff4f8b;--teal:#14b8a6;--blue:#3149ff;--sun:#ffd23f;--lilac:#b9a6ff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;
+background-image:radial-gradient(color-mix(in srgb,var(--ink) 10%,transparent) 1.2px,transparent 1.3px);background-size:18px 18px}
 a{color:inherit}
-.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+h1,h2,h3,.disp{font-family:Coiny,"Be Vietnam Pro",system-ui,sans-serif;font-weight:400;letter-spacing:.01em}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);max-width:none}
-nav b{font-weight:900;font-size:18px;margin-right:auto}
-nav b i{font-family:"Playfair Display",serif;color:var(--or);font-weight:600}
-nav a{text-decoration:none;font-weight:600;font-size:15px}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:800;border:0;cursor:pointer;font:inherit;font-weight:800}
-.btn.or{background:var(--or);color:#fff}
-.hide-s{display:inline}
+.box{background:var(--paper);border:3px solid var(--line);border-radius:18px;box-shadow:6px 6px 0 var(--line)}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:3px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);max-width:none}
+nav .logo{font-family:Coiny,sans-serif;font-size:24px;margin-right:auto;text-decoration:none}
+nav .logo span{color:var(--pink)}
+nav a.l{text-decoration:none;font-weight:800}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 20px;border-radius:14px;border:3px solid var(--line);
+background:var(--paper);color:var(--ink);text-decoration:none;font:800 16px/1 "Be Vietnam Pro",sans-serif;box-shadow:4px 4px 0 var(--line);cursor:pointer;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--line)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--line)}
+.btn.p{background:var(--pink);color:#fff}
+.btn.t{background:var(--teal);color:#0b1b1a}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 @media(max-width:640px){.hide-s{display:none}}
 /* hero */
-.hero{background:linear-gradient(180deg,var(--or2),var(--bg) 70%)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
 @media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
-h1{font-size:clamp(40px,6vw,64px);line-height:1.02;margin:0 0 18px;font-weight:900;letter-spacing:-.02em}
-h1 i{font-family:"Playfair Display",serif;font-weight:600;color:var(--or);display:block;font-size:.92em}
+.tag{display:inline-block;background:var(--sun);color:#1b1830;border:3px solid var(--line);border-radius:999px;padding:4px 14px;font-weight:800;font-size:14px;transform:rotate(-2deg);box-shadow:3px 3px 0 var(--line)}
+h1{font-size:clamp(40px,6vw,66px);line-height:1.04;margin:16px 0 16px}
+h1 .hl{background:var(--teal);color:#0b1b1a;padding:0 .18em;border-radius:10px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .lede{font-size:18px;color:var(--soft);max-width:34em;margin:0 0 24px}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-.reel{position:relative;border-radius:22px;overflow:hidden;background:#000;aspect-ratio:16/9;box-shadow:0 30px 60px -30px rgba(40,20,10,.45)}
-.reel video{width:100%;height:100%;display:block;object-fit:cover}
-.reel button{position:absolute;right:14px;bottom:14px;min-height:44px;padding:8px 16px;border-radius:999px;border:0;background:rgba(255,255,255,.92);color:#111;font:inherit;font-weight:800;cursor:pointer}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+.tv{position:relative;padding:14px 14px 48px;background:var(--blue);transform:rotate(1deg)}
+.tv video{width:100%;aspect-ratio:16/9;display:block;object-fit:cover;border:3px solid var(--line);border-radius:10px;background:#000}
+.tv .knobs{position:absolute;left:16px;right:16px;bottom:9px;display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:14px}
+.tv .knobs i{width:14px;height:14px;border-radius:50%;background:var(--sun);border:2px solid var(--line)}
+.tv .knobs i:nth-child(2){background:var(--pink)}
+.tv .knobs span{margin-right:auto}
+.tv button{min-height:34px;padding:4px 14px;border-radius:999px;border:2px solid var(--line);background:#fff;color:#1b1830;font:800 14px "Be Vietnam Pro",sans-serif;cursor:pointer}
+/* marquee */
+.marq{border-block:3px solid var(--line);background:var(--pink);color:#fff;overflow:hidden;white-space:nowrap}
+.marq div{display:inline-flex;gap:40px;padding:12px 0;font-family:Coiny,sans-serif;font-size:24px;animation:m 26s linear infinite}
+.marq b{font-weight:400}.marq s{text-decoration:none;color:var(--sun)}
+@keyframes m{to{transform:translateX(-50%)}}
 /* stats */
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.stats div{padding:22px 18px;border-left:1px solid var(--line)}
-.stats div:first-child{border-left:0}
-.stats b{display:block;font-size:clamp(30px,4vw,46px);font-weight:900;line-height:1;color:var(--or)}
-.stats span{color:var(--soft);font-size:15px}
-@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(3){border-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}}
-.brands{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:baseline;margin-top:22px;color:var(--soft)}
-.brands b{color:var(--ink);font-size:clamp(18px,2.2vw,24px);font-weight:800}
-h2{font-size:clamp(30px,4vw,44px);line-height:1.05;margin:0 0 8px;font-weight:900;letter-spacing:-.01em}
-.sub{color:var(--soft);margin:0 0 22px;max-width:46em}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.stats div{padding:20px 18px}
+.stats div:nth-child(1){background:var(--sun);color:#1b1830}
+.stats div:nth-child(2){background:var(--lilac);color:#1b1830}
+.stats div:nth-child(3){background:var(--teal);color:#0b1b1a}
+.stats div:nth-child(4){background:var(--paper)}
+.stats b{display:block;font-family:Coiny,sans-serif;font-weight:400;font-size:clamp(32px,4vw,48px);line-height:1}
+.stats span{font-weight:600;font-size:15px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+h2{font-size:clamp(32px,4.4vw,48px);line-height:1.05;margin:0 0 8px}
+.sub{color:var(--soft);margin:0 0 24px;max-width:46em;font-size:17px}
 /* filters + grid */
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
-.filters button{min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
-.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
-.card{background:var(--card);border-radius:18px;overflow:hidden;border:1px solid var(--line);cursor:pointer;display:flex;flex-direction:column;text-align:left;padding:0;color:inherit;font:inherit}
-.card:focus-visible,.filters button:focus-visible,.btn:focus-visible{outline:3px solid var(--or);outline-offset:3px}
-.thumb{position:relative;aspect-ratio:9/16;background:#111}
-.card.wide .thumb{aspect-ratio:9/16}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.filters button{min-height:44px;padding:8px 18px;border-radius:999px;border:3px solid var(--line);background:var(--paper);color:var(--ink);font:800 15px "Be Vietnam Pro",sans-serif;cursor:pointer;box-shadow:3px 3px 0 var(--line)}
+.filters button[aria-pressed=true]{background:var(--blue);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:24px}
+.card{padding:0;text-align:left;color:inherit;font:inherit;cursor:pointer;display:flex;flex-direction:column;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translate(-3px,-3px) rotate(-1deg);box-shadow:9px 9px 0 var(--line)}
+.card:nth-child(3n+2):hover{transform:translate(-3px,-3px) rotate(1deg)}
+.thumb{position:relative;aspect-ratio:9/16;background:#111;border-bottom:3px solid var(--line)}
 .thumb img,.thumb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.card.wide .thumb img,.card.wide .thumb video{object-fit:contain;background:#111}
-.views{position:absolute;left:10px;top:10px;background:var(--or);color:#fff;font-weight:900;font-size:15px;padding:4px 10px;border-radius:999px}
-.dur{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.65);color:#fff;font-size:13px;padding:2px 8px;border-radius:6px}
+.views{position:absolute;left:10px;top:10px;background:var(--sun);color:#1b1830;border:2px solid #1b1830;font-family:Coiny,sans-serif;font-size:17px;padding:2px 10px 0;border-radius:10px;transform:rotate(-4deg);box-shadow:2px 2px 0 #1b1830}
+.dur{position:absolute;right:10px;bottom:10px;background:#1b1830;color:#fff;font-weight:800;font-size:13px;padding:2px 8px;border-radius:6px}
 .meta{padding:12px 14px 16px}
 .meta b{display:block;font-size:16px;line-height:1.3}
-.meta span{color:var(--soft);font-size:14px}
-.note{color:var(--soft);font-size:14px;margin-top:16px}
+.meta span{color:var(--soft);font-size:14px;font-weight:600}
+.note{color:var(--soft);font-size:14px;margin-top:20px}
 /* services */
-.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
-.svc div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
-.svc h3{margin:0 0 6px;font-size:20px}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+.svc div{padding:22px}
+.svc h3{margin:6px 0 8px;font-size:22px;line-height:1.15}
 .svc p{margin:0;color:var(--soft);font-size:15px}
-.svc em{font-family:"Playfair Display",serif;color:var(--or);font-size:15px;display:block;margin-bottom:8px}
+.svc em{font-style:normal;font-weight:800;font-size:13px;padding:3px 10px;border-radius:999px;border:2px solid var(--line);display:inline-block}
+.svc div:nth-child(1) em{background:var(--sun);color:#1b1830}
+.svc div:nth-child(2) em{background:var(--teal);color:#0b1b1a}
+.svc div:nth-child(3) em{background:var(--lilac);color:#1b1830}
+.svc div:nth-child(4) em{background:var(--pink);color:#fff}
 /* process */
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s}
-.steps div{padding:0 18px 0 0;position:relative}
-.steps div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--or);color:#fff;font-weight:900;margin-bottom:12px}
-.steps div::after{content:"";position:absolute;left:52px;right:8px;top:22px;height:2px;background:var(--line)}
-.steps div:last-child::after{display:none}
-.steps h3{margin:0 0 4px;font-size:18px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;counter-reset:s}
+.steps div{padding:20px}
+.steps div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--blue);color:#fff;border:3px solid var(--line);font-family:Coiny,sans-serif;font-size:22px;margin-bottom:10px}
+.steps h3{margin:0 0 4px;font-size:21px}
 .steps p{margin:0;color:var(--soft);font-size:15px}
-@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}.steps div::after{display:none}}
-.dark{background:var(--ink);color:var(--bg)}
-.dark .sub{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.end{background:var(--blue);color:#fff;border-top:3px solid var(--line)}
 .end .wrap{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
-.end h2 i{font-family:"Playfair Display",serif;font-weight:600;color:var(--or)}
-footer{padding:18px max(5vw,16px);color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+.end h2 span{color:var(--sun)}
+.end .sub{color:#dfe3ff}
+footer{padding:18px max(5vw,16px);font-size:14px;font-weight:600;border-top:3px solid var(--line);background:var(--bg)}
 /* player */
-dialog{border:0;padding:0;background:transparent;max-width:min(96vw,1100px);max-height:96vh}
-dialog::backdrop{background:rgba(8,8,10,.86)}
-.pl{display:grid;grid-template-columns:auto minmax(0,320px);gap:22px;align-items:center;color:#fff}
-.pl video{max-height:86vh;max-width:min(92vw,560px);border-radius:16px;background:#000;display:block}
-.pl.wide{grid-template-columns:minmax(0,1fr)}
-.pl.wide video{max-width:min(92vw,1000px)}
+dialog{border:0;padding:0;background:transparent;max-width:min(96vw,1000px);max-height:96vh;overflow:visible}
+dialog::backdrop{background:rgba(20,16,40,.82)}
+.pl{display:grid;grid-template-columns:auto minmax(0,320px);gap:22px;align-items:center;padding:18px}
+.pl video{max-height:82vh;max-width:min(90vw,520px);border:3px solid var(--line);border-radius:12px;background:#000;display:block}
 .pl h3{font-size:26px;line-height:1.15;margin:0 0 8px}
-.pl p{color:#c9cbd2;margin:0 0 14px}
-.pl a{color:#fff;font-weight:800}
-.pl .x{position:fixed;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#111;font-size:24px;cursor:pointer}
-@media(max-width:760px){.pl{grid-template-columns:minmax(0,1fr)}.pl video{max-height:70vh;margin:auto}}
+.pl p{color:var(--soft);margin:0 0 16px}
+.x{position:absolute;top:-16px;right:-16px;width:46px;height:46px;border-radius:50%;border:3px solid var(--line);background:var(--sun);color:#1b1830;font-size:24px;font-weight:800;cursor:pointer;box-shadow:3px 3px 0 var(--line)}
+@media(max-width:760px){.pl{grid-template-columns:minmax(0,1fr)}.pl video{max-height:62vh;margin:auto}.x{top:8px;right:8px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>David <i>D.</i></b><a href="#work">Work</a><a href="#services" class="hide-s">Services</a><a href="#process" class="hide-s">Process</a><a class="btn or" href="https://www.upwork.com/freelancers/~01b962eabed17103cd">Hire on Upwork</a></div></nav>
+<nav><div class="wrap"><a class="logo" href="#">David<span>.</span>D</a><a class="l" href="#work">Work</a><a class="l hide-s" href="#services">Services</a><a class="l hide-s" href="#process">Process</a><a class="btn p" href="https://www.upwork.com/freelancers/~01b962eabed17103cd">Hire me</a></div></nav>
 
 <header class="band hero"><div class="wrap">
   <div>
-    <h1>Short-form edits that people finish watching<i>77M+ views.</i></h1>
-    <p class="lede">I'm David, a video editor in Hanoi. I cut TikToks, Reels and Shorts for food brands, media channels, podcasts, fashion labels and gaming creators.</p>
-    <div class="cta"><a class="btn or" href="https://www.upwork.com/freelancers/~01b962eabed17103cd">Hire me on Upwork</a><a class="btn" href="#work">See the work</a></div>
+    <span class="tag">Short-form video editor · Hanoi</span>
+    <h1>Edits people watch to the end. <span class="hl">74M+ views.</span></h1>
+    <p class="lede">I'm David. I cut TikToks and Reels for food brands, media channels, podcasts and fashion labels: hooks, captions and sound that keep thumbs from scrolling.</p>
+    <div class="cta"><a class="btn p" href="https://www.upwork.com/freelancers/~01b962eabed17103cd">Hire me on Upwork</a><a class="btn" href="#work">See the work</a></div>
   </div>
-  <div class="reel"><video id="reel" src="v/reel.mp4" poster="p/reel.jpg" autoplay muted loop playsinline preload="auto"></video><button id="snd" type="button">Sound on</button></div>
+  <div class="tv box"><video id="reel" src="v/reel.mp4" poster="p/reel.jpg" autoplay muted loop playsinline preload="auto"></video><div class="knobs"><i></i><i></i><span>Showreel · 30s</span><button id="snd" type="button">Sound on</button></div></div>
 </div></header>
 
-<section class="band" style="padding-top:0"><div class="wrap">
+<div class="marq" aria-label="Brands edited for: Kajun Box, S Channel, Vietcetera, DirtyCoins, Lim Donuts"><div aria-hidden="true"><b>Kajun Box</b><s>✦</s><b>S Channel</b><s>✦</s><b>Vietcetera</b><s>✦</s><b>DirtyCoins</b><s>✦</s><b>Lim Donuts</b><s>✦</s><b>Kajun Box</b><s>✦</s><b>S Channel</b><s>✦</s><b>Vietcetera</b><s>✦</s><b>DirtyCoins</b><s>✦</s><b>Lim Donuts</b><s>✦</s></div></div>
+
+<section class="band"><div class="wrap">
   <div class="stats">
-    <div><b>77M+</b><span>views on the 14 edits below</span></div>
-    <div><b>11.9M</b><span>my most-watched TikTok</span></div>
-    <div><b>7</b><span>edits over 5M views</span></div>
-    <div><b>Since 2022</b><span>editing for Kajun Box</span></div>
+    <div class="box"><b>74M+</b><span>views on the 12 edits below</span></div>
+    <div class="box"><b>11.9M</b><span>my most-watched TikTok</span></div>
+    <div class="box"><b>7</b><span>edits over 5M views</span></div>
+    <div class="box"><b>Since 2022</b><span>editing for Kajun Box</span></div>
   </div>
-  <div class="brands"><span>Edited for</span><b>Kajun Box</b><b>S Channel</b><b>Vietcetera</b><b>DirtyCoins</b><b>Lim Donuts</b><b>Hà Tiều Phu</b></div>
 </div></section>
 
-<section class="band" id="work"><div class="wrap">
-  <h2>Work</h2>
+<section class="band" id="work" style="padding-top:0"><div class="wrap">
+  <h2>The work</h2>
   <p class="sub">Every video here is my edit. They're in Vietnamese, so watch the pacing, captions and sound. Tap a card to play it with sound.</p>
   <div class="filters" id="filters"></div>
   <div class="grid" id="grid"></div>
-  <p class="note">View counts from TikTok and YouTube on 24 Dec 2026. The two gaming clips are 20-second excerpts from long YouTube videos.</p>
+  <p class="note">View counts from TikTok on 24 Dec 2026.</p>
 </div></section>
 
-<section class="band" id="services" style="background:var(--card)"><div class="wrap">
+<section class="band" id="services"><div class="wrap">
   <h2>What I can cut for you</h2>
-  <p class="sub">Send raw footage or a long recording. I return vertical edits ready to post, with captions burned in and a sound mix that works on phone speakers.</p>
+  <p class="sub">Send raw footage or a long recording. You get vertical edits ready to post, captions burned in, and a sound mix that works on phone speakers.</p>
   <div class="svc">
-    <div><em>Food and product</em><h3>Brand TikToks and Reels</h3><p>Mukbang, product launches, store openings and packaging stories. Close-ups, punch-ins and SFX timed to every bite.</p></div>
-    <div><em>Podcasts and interviews</em><h3>Shorts from long recordings</h3><p>I find the 30–60 seconds worth sharing, cut between cameras and add word-paced captions and an end card.</p></div>
-    <div><em>Media and BTS</em><h3>Story-driven channel videos</h3><p>Office games, location visits and challenges, cut into a story with pop-up captions and a payoff at the end.</p></div>
-    <div><em>Fashion and ads</em><h3>Music-cut product reels and UGC ads</h3><p>No-talk product reels cut to the beat, and UGC ads with a hook in the first two seconds.</p></div>
+    <div class="box"><em>Food and product</em><h3>Brand TikToks and Reels</h3><p>Mukbang, product launches, store openings and packaging stories. Close-ups, punch-ins and SFX timed to every bite.</p></div>
+    <div class="box"><em>Podcasts and interviews</em><h3>Shorts from long recordings</h3><p>I find the 30–60 seconds worth sharing, cut between cameras and add word-paced captions and an end card.</p></div>
+    <div class="box"><em>Media and BTS</em><h3>Story-driven channel videos</h3><p>Office games, location visits and challenges, cut into a story with pop-up captions and a payoff at the end.</p></div>
+    <div class="box"><em>Fashion and ads</em><h3>Music-cut reels and UGC ads</h3><p>No-talk product reels cut to the beat, and UGC ads with a hook in the first two seconds.</p></div>
   </div>
 </div></section>
 
-<section class="band" id="process"><div class="wrap">
+<section class="band" id="process" style="padding-top:0"><div class="wrap">
   <h2>How a project runs</h2>
   <p class="sub">I script the dull parts (transcripts, rough cuts, caption timing, exports) with Claude Code, FFmpeg and Whisper, so my time goes into the edit itself.</p>
   <div class="steps">
-    <div><h3>Brief</h3><p>You send footage, a reference video and where it will be posted.</p></div>
-    <div><h3>First cut</h3><p>Hook, structure, captions and sound in one pass.</p></div>
-    <div><h3>Revisions</h3><p>Notes by timestamp. Changes come back fast.</p></div>
-    <div><h3>Delivery</h3><p>9:16, 1:1 or 16:9 masters, plus the caption file.</p></div>
+    <div class="box"><h3>Brief</h3><p>You send footage, a reference video and where it will be posted.</p></div>
+    <div class="box"><h3>First cut</h3><p>Hook, structure, captions and sound in one pass.</p></div>
+    <div class="box"><h3>Revisions</h3><p>Notes by timestamp. Changes come back fast.</p></div>
+    <div class="box"><h3>Delivery</h3><p>9:16, 1:1 or 16:9 masters, plus the caption file.</p></div>
   </div>
 </div></section>
 
-<section class="band dark end"><div class="wrap">
-  <div><h2>Got footage? <i>Send me one clip.</i></h2><p class="sub">I'll show you how I'd cut it before you commit to a project.</p></div>
-  <a class="btn or" href="https://www.upwork.com/freelancers/~01b962eabed17103cd">Message me on Upwork</a>
+<section class="band end"><div class="wrap">
+  <div><h2>Got footage? <span>Send me one clip.</span></h2><p class="sub">I'll show you how I'd cut it before you commit to a project.</p></div>
+  <a class="btn t" href="https://www.upwork.com/freelancers/~01b962eabed17103cd">Message me on Upwork</a>
 </div></section>
 
 <footer>David D. · Short-form video editor · Hanoi, Vietnam · Hire through Upwork: upwork.com/freelancers/~01b962eabed17103cd</footer>
 
-<dialog id="dlg"><div class="pl" id="pl"><button class="x" id="x" type="button" aria-label="Close">×</button><video id="pv" controls playsinline></video><div><h3 id="pt"></h3><p id="pd"></p><a id="pa" href="#">Watch the original</a></div></div></dialog>
+<dialog id="dlg"><div class="pl box"><button class="x" id="x" type="button" aria-label="Close">×</button><video id="pv" controls playsinline></video><div><h3 id="pt"></h3><p id="pd"></p><a class="btn t" id="pa" href="#">Watch the original</a></div></div></dialog>
 
 <script>
 {
@@ -174,17 +194,15 @@ const W=[
  {id:"dc-underdogs",c:"Fashion",v:"3.0M",t:"The Underdogs drop",b:"DirtyCoins",d:"0:21",u:"https://www.tiktok.com/@dirtycoins.official/video/7506152848242019592",x:"20-second streetwear reel cut to the music."},
  {id:"lim-opening",c:"Food",v:"2.5M",t:"Second store opening day",b:"Lim Donuts",d:"1:29",u:"https://www.tiktok.com/@limdonuts/video/7441206745000709383",x:"Talking to camera, crowd shots and animated titles for a donut shop's opening day in Hanoi."},
  {id:"lim-sign",c:"Food",v:"1.5M",t:"Turned down for a shop sign",b:"Lim Donuts",d:"1:48",u:"https://www.tiktok.com/@limdonuts/video/7432674742089387272",x:"Story-led brand video for a Hanoi donut shop."},
- {id:"htp-nasus",c:"Gaming",v:"1.1M",t:"League of Legends: Nasus",b:"Hà Tiều Phu",d:"0:20",u:"https://www.youtube.com/watch?v=HMOBTr88F2M",x:"Excerpt from a 1.1M-view YouTube video: gameplay with face cam and big captions.",w:1},
- {id:"htp-nasus2",c:"Gaming",v:"1.0M",t:"Nasus 0/4 comeback",b:"Hà Tiều Phu",d:"0:16",u:"https://www.youtube.com/watch?v=V4BBL5VDceo",x:"Excerpt from a 1.0M-view YouTube video.",w:1},
  {id:"lim-mini",c:"Food",v:"817K",t:"Mini donut launch",b:"Lim Donuts",d:"1:09",u:"https://www.tiktok.com/@limdonuts/video/7616369127015599381",x:"Product launch: close-ups, flavour titles, price and call to action."},
  {id:"dc-astro",c:"Fashion",v:"",t:"DirtyCoins x Astro Boy jacket",b:"DirtyCoins",d:"0:26",u:"https://www.tiktok.com/@dirtycoins.official/video/7722775556353199378",x:"No talking: details, fit and the lenticular print, cut to music."}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const cats=["All","Food","Media","Podcast","Fashion","Gaming"];
+const cats=["All","Food","Media","Podcast","Fashion"];
 const grid=document.getElementById("grid"),fil=document.getElementById("filters");
 let cur="All";
 function draw(){
-  grid.innerHTML=W.filter(w=>cur==="All"||w.c===cur).map(w=>`<button class="card${w.w?" wide":""}" type="button" data-id="${esc(w.id)}"><div class="thumb"><img src="p/${esc(w.id)}.jpg" alt="" loading="lazy">${w.v?`<span class="views">${esc(w.v)}</span>`:""}<span class="dur">${esc(w.d)}</span></div><div class="meta"><b>${esc(w.t)}</b><span>${esc(w.b)} · ${esc(w.c)}</span></div></button>`).join("");
+  grid.innerHTML=W.filter(w=>cur==="All"||w.c===cur).map(w=>`<button class="card box" type="button" data-id="${esc(w.id)}"><div class="thumb"><img src="p/${esc(w.id)}.jpg" alt="" loading="lazy">${w.v?`<span class="views">${esc(w.v)}</span>`:""}<span class="dur">${esc(w.d)}</span></div><div class="meta"><b>${esc(w.t)}</b><span>${esc(w.b)} · ${esc(w.c)}</span></div></button>`).join("");
   fil.innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cur}" data-c="${c}">${c}${c==="All"?"":" ("+W.filter(w=>w.c===c).length+")"}</button>`).join("");
 }
 draw();
@@ -192,12 +210,12 @@ fil.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return
 const hov=matchMedia("(hover:hover)").matches&&!matchMedia("(prefers-reduced-motion:reduce)").matches;
 grid.addEventListener("mouseover",e=>{if(!hov)return;const c=e.target.closest(".card");if(!c||c.querySelector("video"))return;const v=document.createElement("video");v.src="v/"+c.dataset.id+".mp4";v.muted=true;v.loop=true;v.playsInline=true;v.autoplay=true;c.querySelector(".thumb").insertBefore(v,c.querySelector(".views")||c.querySelector(".dur"));});
 grid.addEventListener("mouseout",e=>{const c=e.target.closest(".card");if(!c||c.contains(e.relatedTarget))return;const v=c.querySelector("video");if(v)v.remove();});
-const dlg=document.getElementById("dlg"),pv=document.getElementById("pv"),pl=document.getElementById("pl");
+const dlg=document.getElementById("dlg"),pv=document.getElementById("pv");
 grid.addEventListener("click",e=>{const c=e.target.closest(".card");if(!c)return;const w=W.find(x=>x.id===c.dataset.id);
-  pl.classList.toggle("wide",!!w.w);pv.src="v/"+w.id+".mp4";pv.poster="p/"+w.id+".jpg";
+  pv.src="v/"+w.id+".mp4";pv.poster="p/"+w.id+".jpg";
   document.getElementById("pt").textContent=w.t+(w.v?" · "+w.v+" views":"");
   document.getElementById("pd").textContent=w.b+". "+w.x;
-  const a=document.getElementById("pa");a.href=w.u;a.textContent=w.u.includes("youtube")?"Watch the full video on YouTube":"Watch the original on TikTok";
+  const a=document.getElementById("pa");a.href=w.u;a.textContent="Watch the original on TikTok";
   dlg.showModal();pv.play().catch(()=>{});});
 function close(){pv.pause();pv.removeAttribute("src");pv.load();dlg.close();}
 document.getElementById("x").addEventListener("click",close);
